@@ -1,0 +1,1093 @@
+/*
+ * Author       : zappyworkssoftwaresolutionsi
+ * Generated on : 20-Nov-2025 10:42:36
+ * Version      : 1.0
+ */
+ application "Distributor Management"
+ {
+ 	date format = "dd-MMM-yyyy"
+ 	time zone = "Asia/Kolkata"
+ 	time format = "24-hr"
+ 	forms
+	{
+		form Distributor_Details
+		{
+			displayname = "Distributor Details"
+			success message = "Distributor Detail Added Successfully"
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			Distributor_Id
+			(
+    			type = text
+				displayname = "Distributor Id"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Distributor_Name
+			(
+    			type = text
+				displayname = "Distributor Name"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Phone_Number
+			(
+    			type = phonenumber
+				displayname = "Phone"
+	 			row = 1
+	 			column = 1   
+				width = medium
+				personal data = true
+			)
+			Email
+			(
+    			type = email
+				maxchar = 80
+	 			row = 1
+	 			column = 1   
+				width = medium
+				personal data = true
+			)
+			Date_field
+			(
+    			type = date
+				displayname = "Date"
+				initial value = "${zoho.currentdate}"
+				alloweddays = 0,1,2,3,4,5,6
+	 			row = 1
+	 			column = 2   
+				width = medium
+			)
+			Shipping_Address
+			(
+    			type = address
+				displayname = "Shipping Address"
+     			capture_coordinates = true
+     			adjust_using_map = false
+     			address_line_1
+     			(
+	     			  type = address_line_1
+	     			  displayname = "Address Line 1"
+     			) 
+     			address_line_2
+     			(
+	     			  type = address_line_2
+	     			  displayname = "Address Line 2"
+     			) 
+     			district_city
+     			(
+	     			  type = district_city
+	     			  displayname = "City / District"
+     			) 
+     			state_province
+     			(
+	     			  type = state_province
+	     			  displayname = "State / Province"
+     			) 
+     			postal_Code
+     			(
+	     			  type = postal_Code
+	     			  displayname = "Postal Code"
+     			) 
+     			country
+     			(
+	     			  type = country
+	     			  displayname = "Country"
+     			) 
+     			latitude
+     			(
+	     			  type = latitude
+	     			  displayname = "latitude"
+	     			 visibility = false
+     			) 
+     			longitude
+     			(
+	     			  type = longitude
+	     			  displayname = "longitude"
+	     			 visibility = false
+     			) 
+	 			row = 1
+	 			column = 2   
+				width = medium
+				personal data = true
+			)
+			Delivery_Date
+			(
+    			type = date
+				displayname = "Delivery Date"
+				alloweddays = 0,1,2,3,4,5,6
+	 			row = 1
+	 			column = 3   
+				width = medium
+			)
+			Delivery_Address
+			(
+    			type = address
+				displayname = "Delivery Address"
+     			capture_coordinates = true
+     			adjust_using_map = false
+     			address_line_1
+     			(
+	     			  type = address_line_1
+	     			  displayname = "Address Line 1"
+     			) 
+     			address_line_2
+     			(
+	     			  type = address_line_2
+	     			  displayname = "Address Line 2"
+     			) 
+     			district_city
+     			(
+	     			  type = district_city
+	     			  displayname = "City / District"
+     			) 
+     			state_province
+     			(
+	     			  type = state_province
+	     			  displayname = "State / Province"
+     			) 
+     			postal_Code
+     			(
+	     			  type = postal_Code
+	     			  displayname = "Postal Code"
+     			) 
+     			country
+     			(
+	     			  type = country
+	     			  displayname = "Country"
+     			) 
+     			latitude
+     			(
+	     			  type = latitude
+	     			  displayname = "latitude"
+	     			 visibility = false
+     			) 
+     			longitude
+     			(
+	     			  type = longitude
+	     			  displayname = "longitude"
+	     			 visibility = false
+     			) 
+	 			row = 1
+	 			column = 3   
+				width = medium
+				personal data = true
+			)
+			SubForm
+			(
+				type = grid
+				SI_No
+				(
+					type = number
+					displayname = "SI.No"
+					width = medium
+				)
+				product
+				(
+					type = picklist	
+					values  = product.ID
+    				displayformat = [Product_Name]
+					sortorder = ascending
+					width = medium
+				)
+				Quantity
+				(
+					type = INR
+					format = commadotindian
+					width = medium
+				)
+				Unit_Price
+				(
+					displayname = "Unit Price"
+					type = INR
+					format = commadotindian
+					width = medium
+				)
+				Total_Price
+				(
+					displayname = "Total Price"
+					type = INR
+					format = commadotindian
+					width = medium
+				)
+	 			row = 2
+	 			column = 1   
+				width = medium
+			)
+			Section1
+			(
+				type = section
+				displayname = "Section"
+	 			row = 3
+	 			column = 0   
+				width = medium
+			)
+			Discount
+			(
+				type = INR
+				format = commadotindian
+	 			row = 3
+	 			column = 1   
+				width = medium
+			)
+			Grand_Total
+			(
+				displayname = "Grand Total"
+				type = INR
+				format = commadotindian
+	 			row = 3
+	 			column = 1   
+				width = medium
+			)
+			Tax
+			(
+				type = INR
+				format = commadotindian
+	 			row = 3
+	 			column = 2   
+				width = medium
+			)
+	
+			actions
+			{
+				on add
+				{
+					submit
+					(
+   						type = submit
+   						displayname = "Submit"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+		}
+		form product
+		{
+			success message = "Product Added Successfully"
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			Product_Name
+			(
+    			type = text
+				displayname = "Product Name"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Quantity
+			(
+				type = INR
+				format = commadotindian
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Unit_Price
+			(
+				displayname = "Unit Price"
+				type = INR
+				format = commadotindian
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			product_id
+			(
+    			type = text
+				displayname = "product id"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+	
+			actions
+			{
+				on add
+				{
+					submit
+					(
+   						type = submit
+   						displayname = "Submit"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+		}
+	}
+	reports
+	{
+		default list All_Distributor_Details
+		{
+			displayName = "All Distributor Details"
+			show all rows from Distributor_Details    
+			(
+				Distributor_Id as "Distributor Id"
+				Distributor_Name as "Distributor Name"
+				Phone_Number as "Phone"
+				(
+					displayformat = plainnumber 
+					linktodial = enable
+				)
+				Email
+				Shipping_Address  as "Shipping Address"
+	 			(
+	      			displayformat = [address_line_1+""+address_line_2+""+district_city+""+state_province+""+postal_Code+""+country]
+	      			enable = Link_to_Map,Show_As_Text
+	 			)
+				SubForm.SI_No as "SubForm"
+				Tax
+				Discount
+				Grand_Total as "Grand Total"
+				Date_field as "Date"
+				Delivery_Date as "Delivery Date"
+				Delivery_Address  as "Delivery Address"
+	 			(
+	      			displayformat = [address_line_1+""+address_line_2+""+district_city+""+state_province+""+postal_Code+""+country]
+	      			enable = Link_to_Map,Show_As_Text
+	 			)
+			)
+		}
+		default list All_Products
+		{
+			displayName = "All Products"
+			show all rows from product    
+			(
+				Product_Name as "Product Name"
+				Quantity
+				Unit_Price as "Unit Price"
+				product_id as "product id"
+			)
+		}
+	}
+
+
+		workflow
+		{
+		form
+		{
+			zoho_crm_products as "zoho crm-products"
+			{
+				type =  form
+				form = product
+				record event = on add
+
+				on success
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											product = Map();
+										product.put("Product_Name",input.Product_Name);
+										product.put("Unit_Price",input.Unit_Price.toDecimal());
+										product.put("Description",input.Product_Name + " added successfully");
+										prlist = List();
+										prlist.add(product);
+										productmap = Map();
+										productmap.put("data",prlist);
+										response = invokeurl
+										[
+											url :"https://www.zohoapis.in/crm/v8/Products"
+											type :POST
+											body:productmap.toString()
+											headers:{"Content-Type":"application/json"}
+											connection:"zohocrm_connection1"
+										];
+										// info response;
+										prod_id = response.get("data").get(0).get("details").get("id");
+										// info prod_id;
+										input.product_id = prod_id;
+						)
+					}
+				}
+
+			}
+			field_rules as "field rules"
+			{
+				type =  form
+				form = product
+				record event = on add or edit
+
+				field rules
+				{
+					actions 
+					{
+						hide product_id;
+					}
+				}
+
+			}
+			Distributor_id_generation as "Distributor id  generation"
+			{
+				type =  form
+				form = Distributor_Details
+				record event = on add or edit
+
+				on load
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											EMPCOUNT = Distributor_Details[ID != null].count() + 1;
+										numText = EMPCOUNT.toText().leftpad(4);
+										numText = numText.replaceAll(" ","0");
+										input.Distributor_Id = "DID-" + numText;
+						)
+					}
+				}
+
+			}
+			hide_and_disabled_fields as "hide and disabled fields"
+			{
+				type =  form
+				form = Distributor_Details
+				record event = on add or edit
+
+				field rules
+				{
+					actions 
+					{
+						disable Distributor_Id,Date_field;
+					}
+					actions 
+					{
+					Shipping_Address.country="India";
+						Delivery_Address.state_province="TamilNadu";
+						Delivery_Address.postal_Code="608022";
+						Delivery_Address.district_city="Tiruvannamalai";
+						Delivery_Address.address_line_2="Chetty Street";
+						Delivery_Address.address_line_1="167";
+						Shipping_Address.address_line_1="234";
+						Delivery_Address.country="India";
+						Shipping_Address.address_line_2="vadakku Street";
+					}
+					actions 
+					{
+					Discount="2";
+						Email="vaishu@gmail.com";
+						Tax="12";
+						Phone_Number="7867905856";
+					}
+					actions 
+					{
+					Shipping_Address.postal_Code="890890";
+						Shipping_Address.state_province="TamilNadu";
+						Shipping_Address.district_city="Tiruvannamalai";
+					}
+				}
+
+			}
+			serial_number as "serial number"
+			{
+				type =  form
+				form = Distributor_Details
+				record event = on add or edit
+
+				on add row of SubForm
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											count = 0;
+										for each  sub in input.SubForm
+										{
+											count = count + 1;
+											sub.SI_No=count;
+										}
+						)
+					}
+					actions 
+					{
+						custom deluge script
+						(
+											allproducts = product[ID != null].ID.getAll();
+										choose = input.SubForm.product.getall();
+										allproducts.removeAll(choose);
+										row.product:ui.add(allproducts);
+						)
+					}
+				}
+
+			}
+			serial_number1 as "serial number"
+			{
+				type =  form
+				form = Distributor_Details
+				record event = on add or edit
+
+				on delete row of SubForm
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											for each  r in input.SubForm
+										{
+											b = r.SI_No - 1;
+											r.SI_No=b;
+											if(r.SI_No < row.SI_No)
+											{
+												b = b + 1;
+												r.SI_No=b;
+											}
+										}
+						)
+					}
+				}
+
+			}
+			fetch_product_qunatity as "fetch product qunatity"
+			{
+				type =  form
+				form = Distributor_Details
+				record event = on add
+
+				on user input of SubForm.product
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											var = product[Product_Name == row.product.Product_Name];
+										if(row.product != null)
+										{
+											row.Unit_Price=var.Unit_Price;
+										}
+										else
+										{
+											row.Unit_Price=0;
+											row.Quantity=0;
+											row.Total_Price=0;
+										}
+										input.Grand_Total = input.SubForm.sum(Total_Price);
+						)
+					}
+				}
+
+			}
+			calcuate_price as "calcuate price"
+			{
+				type =  form
+				form = Distributor_Details
+				record event = on add
+
+				on user input of SubForm.Quantity
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											if(row.Quantity != null)
+										{
+											row.Total_Price=row.Unit_Price * row.Quantity;
+										}
+										else
+										{
+											row.Total_Price=0;
+										}
+										input.Grand_Total = input.SubForm.sum(Total_Price);
+						)
+					}
+				}
+
+			}
+			zoho_crm_quaotes as "zoho crm-quaotes"
+			{
+				type =  form
+				form = Distributor_Details
+				record event = on add or edit
+
+				on success
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											qmap = Map();
+										qmap.put("Subject","Distributor");
+										qmap.put("Deal_Name",input.Distributor_Name);
+										qmap.put("Contact_Name",input.Distributor_Name);
+										qmap.put("Account_Name",input.Distributor_Name);
+										qmap.put("Quote_Stage","Draft");
+										qmap.put("Carrier","FedEX");
+										validTill = zoho.currentdate.addDay(5).toString("yyyy-MM-dd");
+										qmap.put("Valid_Till",validTill);
+										qmap.put("Billing_Address",input.Delivery_Address);
+										qmap.put("Shipping_Address",input.Shipping_Address);
+										items = List();
+										for each  r in input.SubForm
+										{
+											var = product[ID == r.product];
+											im = Map();
+											im.put("Product_Name",var.product_id);
+											im.put("quantity",r.Quantity);
+											im.put("list_price",r.Unit_Price);
+											im.put("discount",2);
+											im.put("tax",12);
+											im.put("total",r.Total_Price);
+											items.add(im);
+										}
+										qmap.put("Quoted_Items",items);
+										dataList = List();
+										dataList.add(qmap);
+										wrap = Map();
+										wrap.put("data",dataList);
+										response = invokeurl
+										[
+											url :"https://www.zohoapis.in/crm/v8/Quotes"
+											type :POST
+											body:wrap.toString()
+											headers:{"Content-Type":"application/json"}
+											connection:"zohocrm_connection1"
+										];
+										info response;
+						)
+					}
+				}
+
+			}
+		}
+
+
+
+
+
+
+	}
+	share_settings
+	{
+			"Read"
+			{
+				name = "Read"
+				type = Users_Permissions
+				permissions = {Chat:true, Predefined:true, ApiAccess:true, PIIAccess:true, ePHIAccess:true}
+				description = "This profile will have read permission for all components\n"
+			}
+			"Write"
+			{
+				name = "Write"
+				type = Users_Permissions
+				permissions = {Chat:true, Predefined:true, ApiAccess:true, PIIAccess:true, ePHIAccess:true}
+				description = "This profile will have write permission for all components\n"
+			}
+			"Developer"
+			{
+				name = "Developer"
+				type = Developer
+				permissions = {Chat:false, Predefined:true, ApiAccess:true, PIIAccess:true, ePHIAccess:true}
+				description = "Developer Profile\n"
+			}
+			"Administrator"
+			{
+				name = "Administrator"
+				type = Users_Permissions
+				permissions = {Chat:true, Predefined:true, ApiAccess:true, PIIAccess:true, ePHIAccess:true}
+				description = "This profile will have all the permissions.\n"
+			}
+			"Customer"
+			{
+				name = "Customer"
+				type = Customer_Portal
+				permissions = {Chat:true, Predefined:true, ApiAccess:true, PIIAccess:true, ePHIAccess:true}
+				description = "This is the default profile having only add and view permission.\n"
+			}
+			roles
+			{
+				"CEO"
+				{
+					description = "User belonging to this role can access data of all other users."
+				}
+			}
+	}
+
+
+	connections
+	{
+		zohocrm_connection1
+		(
+			displayname = "ZohoCRM Connection1"
+			connector = zohocrm1
+			permissions = {"create_accounts_record","create_campaigns_record","create_cases_record","create_contacts_record","create_deals_record","create_invoices_record","create_leads_record","create_products_record","create_purchase_orders_record","create_quotes_record","create_sales_orders_record","create_solutions_record","create_vendors_record","fetch_accounts_record","fetch_all_accounts_records","fetch_all_campaigns_records","fetch_all_cases_records","fetch_all_contacts_records","fetch_all_deals_records","fetch_all_invoices_records","fetch_all_leads_records","fetch_all_products_records","fetch_all_purchase_orders_records","fetch_all_quotes_records","fetch_all_sales_orders_records","fetch_all_solutions_records","fetch_all_vendors_records","fetch_campaigns_record","fetch_cases_record","fetch_contacts_record","fetch_deals_record","fetch_invoices_record","fetch_leads_record","fetch_products_record","fetch_purchase_orders_record","fetch_quotes_record","fetch_sales_orders_record","fetch_solutions_record","fetch_vendors_record","list_all","search_accounts_record","search_campaigns_record","search_cases_record","search_contacts_record","search_deals_record","search_invoices_record","search_leads_record","search_products_record","search_purchase_orders_record","search_quotes_record","search_sales_orders_record","search_solutions_record","search_vendors_record","sync_accounts_record","sync_campaigns_record","sync_cases_record","sync_contacts_record","sync_deals_record","sync_invoices_record","sync_leads_record","sync_products_record","sync_purchase_orders_record","sync_quotes_record","sync_sales_orders_record","sync_solutions_record","sync_vendors_record","update_accounts_record","update_campaigns_record","update_cases_record","update_contacts_record","update_deals_record","update_invoices_record","update_leads_record","update_products_record","update_purchase_orders_record","update_quotes_record","update_sales_orders_record","update_solutions_record","update_vendors_record"}
+		)
+	}
+	web
+	{
+		forms
+		{
+			form Distributor_Details
+			{
+				label placement = left
+			}
+			form product
+			{
+				label placement = left
+			}
+		}
+		reports
+		{
+			report All_Distributor_Details
+			{
+				quickview
+				(
+					layout
+					(
+		 				type = -1
+						datablock1
+						(
+							layout type = -1
+							fields
+							(
+								Distributor_Id as "Distributor Id"
+								Distributor_Name as "Distributor Name"
+								Phone_Number as "Phone"
+								Email
+								Shipping_Address as "Shipping Address"
+								SubForm.SI_No as "SubForm"
+								Tax
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+						record
+						(
+							Edit   	   
+							Duplicate   	   
+							Delete   	   
+    					)
+    				)
+    				action
+    				(
+						on click
+						(
+							View Record   	   
+    					)
+						on right click
+						(
+							Edit   	   
+							Delete   	   
+							Duplicate   	   
+							View Record   	   
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+		 				type = 1
+						datablock1
+						(
+							layout type = -2
+							fields
+							(
+								Distributor_Id as "Distributor Id"
+								Distributor_Name as "Distributor Name"
+								Phone_Number as "Phone"
+								Email
+								Shipping_Address as "Shipping Address"
+								SubForm.SI_No as "SubForm"
+								Tax
+								Discount
+								Grand_Total as "Grand Total"
+								Date_field as "Date"
+								Delivery_Date as "Delivery Date"
+								Delivery_Address as "Delivery Address"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+    				)
+				)
+			}
+			report All_Products
+			{
+				quickview
+				(
+					layout
+					(
+		 				type = -1
+						datablock1
+						(
+							layout type = -1
+							fields
+							(
+								Product_Name as "Product Name"
+								Quantity
+								Unit_Price as "Unit Price"
+								product_id as "product id"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+						record
+						(
+							Edit   	   
+							Duplicate   	   
+							Delete   	   
+    					)
+    				)
+    				action
+    				(
+						on click
+						(
+							View Record   	   
+    					)
+						on right click
+						(
+							Edit   	   
+							Delete   	   
+							Duplicate   	   
+							View Record   	   
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+		 				type = 1
+						datablock1
+						(
+							layout type = -2
+							fields
+							(
+								Product_Name as "Product Name"
+								Quantity
+								Unit_Price as "Unit Price"
+								product_id as "product id"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+    				)
+				)
+			}
+		}
+		menu
+		{
+			space Space
+			{
+				displayname = "Space"
+				icon = "objects-spaceship"
+
+				section Distributor_Details
+				{
+					displayname = "Distributor Details"
+					icon = "users-2-contacts-44"
+					form  Distributor_Details
+					{
+						icon = "users-2-contacts-44"
+					}
+					report All_Distributor_Details
+					{
+						icon = "tech-desktop"
+					}
+				}
+				section App_Preferences
+				{
+					displayname = "App Preferences"
+					icon = "design-app"
+					systemcomponent
+					{
+						type = localization
+						displayname = "Language Selection"
+						icon = "education-language"
+					}
+					systemcomponent
+					{
+						type = connection
+						displayname = "Integrations"
+						icon = "tech-2-connection"
+					}
+				}
+				section Approvals
+				{
+					displayname = "Approvals"
+					icon = "ui-2-hourglass"
+					systemcomponent
+					{
+						type = approval
+						approval status = pending
+						displayname = "Pending Tasks"
+						icon = "ui-2-hourglass"
+					}
+					systemcomponent
+					{
+						type = approval
+						approval status = completed
+						displayname = "Completed Tasks"
+						icon = "design-todo"
+					}
+				}
+				section SharedAnalytics_Section
+				{
+					type = shared_user_report_section
+					displayname = "Reports"
+					icon = "business-chart-bar-33"
+				}
+				section Products
+				{
+					displayname = "Products"
+					icon = "shopping-gift"
+					form  product
+					{
+						icon = "tech-2-pci-card"
+					}
+					report All_Products
+					{
+						icon = "tech-desktop"
+					}
+				}
+			}
+			preference
+			{
+				icon
+				{
+					style = outline
+				}
+			}
+		}
+		customize
+		{
+			new theme = 11
+			font = "lato"
+			color options
+			{
+				color = "1"
+			}
+			logo
+			{
+				preference = "none"
+				placement = "left"
+			}
+		}
+	}
+	phone
+	{
+		forms
+		{
+			form Distributor_Details
+			{
+				label placement = auto
+			}
+			form product
+			{
+				label placement = auto
+			}
+		}
+		customize
+		{
+			layout = slidingpane
+			font = "default"
+			style = "1"
+			color options
+			{
+				color = darkgrey
+			}
+			logo
+			{
+				preference = "none"
+			}
+		}
+	}
+	tablet
+	{
+		forms
+		{
+			form Distributor_Details
+			{
+				label placement = auto
+			}
+			form product
+			{
+				label placement = auto
+			}
+		}
+		customize
+		{
+			layout = slidingpane
+			font = "default"
+			style = "1"
+			color options
+			{
+				color = darkgrey
+			}
+			logo
+			{
+				preference = "none"
+			}
+		}
+	}
+	translation
+{
+{"Language_Settings":{"LANGAGUE_WITH_LOGIN":"browser"}}
+}
+}
